@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Reservation System</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-image: url('C:\\Users\\hrith\\OneDrive\\Desktop\\Hotel Reservation\\reservation\\background.jpg.jpg'); /* Specify the path to your background image */
+            background-size: cover; /* Cover the entire background */
+            background-position: center; /* Center the background image */
+            margin: 0; /* Remove default margin */
+            padding: 0; /* Remove default padding */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            background-color: rgba(0, 0, 0, 0.8); /* Black background with slight transparency */
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            max-width: 800px;
+            color: white;
+        }
+        h1, h2 {
+            color: white;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        button {
+            background-color: #ff5733;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #e14e2b;
+        }
+        #availability {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Table Reservation System</h1>
+        <form id="reservationForm">
+            <h2>Place and Time</h2>
+            <label for="date">Date:</label>
+            <input type="date" id="date" name="date" required><br><br>
+            <label for="time">Time:</label>
+            <select id="time" name="time" required>
+                <option value="10:00 AM">10:00 AM (Breakfast)</option>
+                <option value="3:00 PM">03:00 PM (Lunch)</option>
+                <option value="8:00 PM">08:00 PM (Dinner)</option>
+            </select><br><br>
+            <label for="seats">Number of seats:</label>
+            <input type="number" id="seats" name="seats" required><br><br>
+            
+            <h2>Contact Details</h2>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required><br><br>
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required title="Please enter a 10-digit phone number"><br><br>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required><br><br>
+            <button type="submit">Book</button>
+        </form>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const dateInput = document.getElementById('date');
+            const today = new Date();
+            const tenDaysLater = new Date(today);
+            tenDaysLater.setDate(today.getDate() + 10);
+            
+            const formatDate = (date) => {
+                let day = date.getDate();
+                let month = date.getMonth() + 1;
+                const year = date.getFullYear();
+                if (day < 10) day = '0' + day;
+                if (month < 10) month = '0' + month;
+                return `${year}-${month}-${day}`;
+            };
+
+            dateInput.min = formatDate(today);
+            dateInput.max = formatDate(tenDaysLater);
+        });
+    </script>
+</body>
+</html>
